@@ -2,7 +2,7 @@
 
 ## Candidate
 - Name: Kalkidan Siyum Dagnu
-- Approximate time spent:
+- Approximate time spent: 1 hour
 
 ---
 

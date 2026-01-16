@@ -106,17 +106,23 @@ If you were to test this function, what areas or scenarios would you focus on, a
 
 ## 1) Code Review Findings
 ### Critical bugs
-- 
+- Divides by total list length. 
+- Crashes on non-numeric values.
 
 ### Edge cases & risks
-- 
+- Empty list. 
+- All None. 
+- Invalid strings.
 
 ### Code quality / design issues
-- 
+- No exception handling. 
+- Incorrect averaging logic.
 
 ## 2) Proposed Fixes / Improvements
 ### Summary of changes
-- 
+- Track only valid numeric values. 
+- Ignore invalid inputs safely. 
+- Prevent division by zero.
 
 ### Corrected code
 See `correct_task3.py`
@@ -125,19 +131,20 @@ See `correct_task3.py`
 
 ### Testing Considerations
 If you were to test this function, what areas or scenarios would you focus on, and why?
-
+- Test None-only lists, invalid strings, numeric strings, floats, empty input.
 
 ## 3) Explanation Review & Rewrite
 ### AI-generated explanation (original)
 > This function calculates the average of valid measurements by ignoring missing values (None) and averaging the remaining values. It safely handles mixed input types and ensures an accurate average
 
 ### Issues in original explanation
-- 
+- Claims accurate average while denominator is incorrect. 
+- Overstates type safety.
 
 ### Rewritten explanation
-- 
+- This function calculates the average of valid numeric measurements by converting safe values to floats and ignoring None or invalid inputs. It ensures the average is based only on valid numeric entries.
 
 ## 4) Final Judgment
-- Decision: Approve / Request Changes / Reject
-- Justification:
-- Confidence & unknowns:
+- Decision: Request Changes
+- Justification: Incorrect averaging logic and unsafe type handling.
+- Confidence & unknowns: High confidence after fix.

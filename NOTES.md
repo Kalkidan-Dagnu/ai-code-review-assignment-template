@@ -1,14 +1,13 @@
-# Notes (Optional)
+# Notes
 
-This file is optional.
+### Assumptions
+- Order amounts and measurement values are expected to be numeric or numeric strings when valid.
+- Returning `0` for empty or fully invalid inputs is acceptable behavior for these utility-style functions.
 
-Use it only if you want to provide **additional context** for the reviewer that does not fit cleanly in `submission_template.md`.
+### Known Limitations
+- Email validation uses a simplified regular expression and does not cover all edge cases defined in official email standards.
+- The corrected functions prioritize safety and clarity over strict schema enforcement.
 
-Examples of appropriate use:
-- Assumptions you made
-- Known limitations of your solution
-- Alternative approaches you considered but did not implement
-
-Do not repeat information already included in `submission_template.md`.
-
-Remove the contents of this file and write your notes.
+### Alternative Approaches Considered
+- Raising exceptions instead of returning `0` for empty or invalid inputs was considered, but rejected in favor of safer, consumer-friendly behavior.
+- Using external validation libraries for email checking was avoided to keep the solution lightweight and dependency-free.

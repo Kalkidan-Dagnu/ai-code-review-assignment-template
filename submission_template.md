@@ -1,7 +1,7 @@
 # AI Code Review Assignment (Python)
 
 ## Candidate
-- Name:
+- Name: Kalkidan Siyum Dagnu
 - Approximate time spent:
 
 ---
@@ -10,17 +10,22 @@
 
 ## 1) Code Review Findings
 ### Critical bugs
-- 
+- Divides by total order count instead of non-cancelled count.
+- Can raise ZeroDivisionError if all orders are cancelled or list is empty.
 
 ### Edge cases & risks
-- 
+- Empty list input. 
+- Orders missing amount or status keys.
 
 ### Code quality / design issues
-- 
+- Misleading variable naming (count). 
+- No validation for zero valid orders.
 
 ## 2) Proposed Fixes / Improvements
 ### Summary of changes
-- 
+- Track only non-cancelled orders. 
+- Prevent division by zero. 
+- Use safer dictionary access.
 
 ### Corrected code
 See `correct_task1.py`
@@ -29,22 +34,23 @@ See `correct_task1.py`
 
  ### Testing Considerations
 If you were to test this function, what areas or scenarios would you focus on, and why?
-
+- Test empty list, all cancelled orders, mixed orders, missing fields, and negative amounts.
 
 ## 3) Explanation Review & Rewrite
 ### AI-generated explanation (original)
 > This function calculates average order value by summing the amounts of all non-cancelled orders and dividing by the number of orders. It correctly excludes cancelled orders from the calculation.
 
 ### Issues in original explanation
-- 
+- Claims cancelled orders are excluded from denominator (they are not). 
+- Ignores division-by-zero risk.
 
 ### Rewritten explanation
-- 
+- This function calculates the average order value using only non-cancelled orders. It sums the amounts of valid orders and divides by the count of those valid orders. If no valid orders exist, it safely returns 0 to avoid division errors.
 
 ## 4) Final Judgment
-- Decision: Approve / Request Changes / Reject
-- Justification:
-- Confidence & unknowns:
+- Decision: Request Changes
+- Justification: Logic error leads to incorrect averages and runtime risk.
+- Confidence & unknowns: High confidence after correction.
 
 ---
 

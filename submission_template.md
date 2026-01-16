@@ -58,17 +58,22 @@ If you were to test this function, what areas or scenarios would you focus on, a
 
 ## 1) Code Review Findings
 ### Critical bugs
-- 
+- Treats any string with "@" as valid email.
 
 ### Edge cases & risks
-- 
+- None values.
+- Strings with spaces. 
+- Missing domain parts.
 
 ### Code quality / design issues
-- 
+- No validation logic. 
+- No type checking.
 
 ## 2) Proposed Fixes / Improvements
 ### Summary of changes
-- 
+- Added regex validation. 
+- Ignored non-string values. 
+- Handled empty input safely.
 
 ### Corrected code
 See `correct_task2.py`
@@ -78,21 +83,22 @@ See `correct_task2.py`
 
 ### Testing Considerations
 If you were to test this function, what areas or scenarios would you focus on, and why?
-
+- Test malformed emails, None, empty strings, spaces, valid formats.
 ## 3) Explanation Review & Rewrite
 ### AI-generated explanation (original)
 > This function counts the number of valid email addresses in the input list. It safely ignores invalid entries and handles empty input correctly.
 
 ### Issues in original explanation
-- 
+- Incorrectly claims emails are validated. 
+- Overstates safety.
 
 ### Rewritten explanation
-- 
+- This function counts email addresses that match a basic valid email format using a regular expression. It ignores invalid formats and non-string inputs, ensuring more accurate results.
 
 ## 4) Final Judgment
-- Decision: Approve / Request Changes / Reject
-- Justification:
-- Confidence & unknowns:
+- Decision: Reject
+- Justification: Original logic does not perform actual email validation.
+- Confidence & unknowns: High confidence in corrected logic.
 
 ---
 
